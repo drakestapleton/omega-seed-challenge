@@ -1,0 +1,3 @@
+# The omega-mv commit whose seed/challenge/run.sh and expected tables CI uses.
+# Optional "fetch <refspec>" line: an extra ref to fetch first (for a commit not on main).
+commit d2905960bbafc8c84b85df39fa815375ec0a8579
