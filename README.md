@@ -7,13 +7,14 @@ AArch64 v2: seed0.hex (408 B) -> hex1 (776 B) -> asm2 (2,464 B) -> om4 (14,224 B
 x86-64 v1:  seed0_x86_64.hex (328 B) -> hex1 (888 B) -> asm2 (2,134 B) -> om4 (15,950 B) -> omc_s1 -> omc s2/s3 -> omc_uni
 ```
 
-No C compiler, assembler, or linker writes a byte of the chain. Canonical source lives at [interplane.io/drakestapleton/omega-mv](https://interplane.io/drakestapleton/omega-mv) (mirrored at [github.com/drakestapleton/omega-mv](https://github.com/drakestapleton/omega-mv)).
+No C compiler, assembler, or linker writes a byte of the chain. Canonical source lives at [interplane.io/drakestapleton/omega-mv](https://interplane.io/drakestapleton/omega-mv) (mirrored at [github.com/drakestapleton/omega-mv](https://github.com/drakestapleton/omega-mv) and [gitlab.com/drakestapleton/omega-seed-challenge](https://gitlab.com/drakestapleton/omega-seed-challenge)).
 
 ## Watch it pass
 
-GitHub Actions rebuilds the full chain on hosted `ubuntu-24.04-arm` and `ubuntu-24.04` runners and runs three negative controls on each architecture (a tampered rung, a wrong published `omc` value, and a forged hash log must all fail):
+Public CI rebuilds the full chain and runs three negative controls (a tampered rung, a wrong published `omc` value, and a forged hash log must all fail), plus `result-check` on `results/*.log`:
 
-- [Actions runs](https://github.com/drakestapleton/omega-seed-challenge/actions)
+- Live public GitLab CI pipelines (`ubuntu:24.04` x86-64 runner): [gitlab.com/drakestapleton/omega-seed-challenge/-/pipelines](https://gitlab.com/drakestapleton/omega-seed-challenge/-/pipelines)
+- Mirrored GitHub Actions workflows (`ubuntu-24.04-arm` and `ubuntu-24.04`): [github.com/drakestapleton/omega-seed-challenge/actions](https://github.com/drakestapleton/omega-seed-challenge/actions)
 
 ## Run it yourself
 
@@ -33,8 +34,8 @@ sh seed/challenge/run.sh --expect seed/challenge/expected-v1.txt
 
 ## Post your result
 
-- Open an issue with the **I reproduced it** form and paste `build/seed/challenge/challenge.log`. A workflow checks your log against the matching published table and replies with the verdict.
-- Or open a pull request adding `results/<your-run>.log`. The `result check` workflow checks every file in `results/*.log`.
+- Open an issue with the **I reproduced it** form at [github.com/drakestapleton/omega-seed-challenge](https://github.com/drakestapleton/omega-seed-challenge) and paste `build/seed/challenge/challenge.log`. A workflow checks your log against the matching published table and replies with the verdict.
+- Or open a pull request adding `results/<your-run>.log`. The `result-check` pipeline checks every file in `results/*.log`.
 
 ## Recorded results
 
