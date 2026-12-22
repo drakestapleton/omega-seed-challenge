@@ -1,6 +1,11 @@
 # Public x86-64 Linux seed-chain challenge and result checker.
 # No custom runner tags: uses GitLab SaaS x86-64 public runners.
 
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
 image: ubuntu:24.04
 
 stages:

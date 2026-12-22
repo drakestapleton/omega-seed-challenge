@@ -11,10 +11,9 @@ No C compiler, assembler, or linker writes a byte of the chain. Canonical source
 
 ## Watch it pass
 
-Public CI rebuilds the full chain and runs three negative controls (a tampered rung, a wrong published `omc` value, and a forged hash log must all fail), plus `result-check` on `results/*.log`:
+Public GitLab CI (`ubuntu:24.04` x86-64 runner) rebuilds the full chain and runs three negative controls (a tampered rung, a wrong published `omc` value, and a forged hash log must all fail), plus `result-check` on `results/*.log`:
 
-- Live public GitLab CI pipelines (`ubuntu:24.04` x86-64 runner): [gitlab.com/drakestapleton/omega-seed-challenge/-/pipelines](https://gitlab.com/drakestapleton/omega-seed-challenge/-/pipelines)
-- Mirrored GitHub Actions workflows (`ubuntu-24.04-arm` and `ubuntu-24.04`): [github.com/drakestapleton/omega-seed-challenge/actions](https://github.com/drakestapleton/omega-seed-challenge/actions)
+- [gitlab.com/drakestapleton/omega-seed-challenge/-/pipelines](https://gitlab.com/drakestapleton/omega-seed-challenge/-/pipelines)
 
 ## Run it yourself
 
@@ -34,8 +33,8 @@ sh seed/challenge/run.sh --expect seed/challenge/expected-v1.txt
 
 ## Post your result
 
-- Open an issue with the **I reproduced it** form at [github.com/drakestapleton/omega-seed-challenge](https://github.com/drakestapleton/omega-seed-challenge) and paste `build/seed/challenge/challenge.log`. A workflow checks your log against the matching published table and replies with the verdict.
-- Or open a pull request adding `results/<your-run>.log`. The `result-check` pipeline checks every file in `results/*.log`.
+- Open a GitLab merge request adding `results/<your-run>.log` at [gitlab.com/drakestapleton/omega-seed-challenge](https://gitlab.com/drakestapleton/omega-seed-challenge). GitLab CI `result-check` automatically checks every file in `results/*.log` against the matching published table (`expected.txt`, `expected-x86_64.txt`, or `expected-v1.txt`).
+- Or open an issue with the **I reproduced it** template at [gitlab.com/drakestapleton/omega-seed-challenge](https://gitlab.com/drakestapleton/omega-seed-challenge) (mirror at [github.com/drakestapleton/omega-seed-challenge](https://github.com/drakestapleton/omega-seed-challenge)). Verify any pasted log locally with `sh check-result.sh <expected.txt> <challenge.log>`.
 
 ## Recorded results
 

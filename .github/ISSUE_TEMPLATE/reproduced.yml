@@ -1,5 +1,5 @@
 name: I reproduced it
-description: Post your seed-chain challenge run. A workflow checks your hash log against the published values and replies.
+description: Post your seed-chain challenge run. Merge requests on GitLab adding results/<your-run>.log are checked automatically by GitLab CI.
 title: "Result: <your machine>"
 labels: [result]
 body:
@@ -10,6 +10,10 @@ body:
         run `sh seed/challenge/run.sh` on AArch64 Linux or x86-64 Linux, then paste
         `build/seed/challenge/challenge.log` below exactly as written. A failed run is welcome too:
         it is the more interesting report.
+
+        To get an automated check against the published table, open a GitLab merge request adding
+        `results/<your-run>.log` at https://gitlab.com/drakestapleton/omega-seed-challenge (checked by
+        GitLab CI `result-check`), or run `sh check-result.sh <expected.txt> <challenge.log>` locally.
   - type: input
     id: machine
     attributes:
